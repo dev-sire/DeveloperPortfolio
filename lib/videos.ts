@@ -33,4 +33,13 @@ export const projectVideos: ProjectVideo[] = [
     // poster: '/videos/pingpanda.jpg',
     duration: '0:36',
   },
+  {
+    slug: 'commlink',
+    title: 'CommLink',
+    project: 'commlink',
+    description: 'A motion graphics walkthrough of the main highlights of CommLink.',
+    src: '/videos/commlink.mp4',
+    // poster: '/videos/commlink.jpg',
+    duration: '0:42',
+  },
 ]
