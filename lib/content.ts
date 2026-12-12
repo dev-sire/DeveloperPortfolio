@@ -95,7 +95,7 @@ export const allProjects: Project[] = [
   {
     slug: 'commlink',
     title: 'CommLink',
-    kind: 'Web App',
+    kind: 'Web app',
     category: 'Real-Time Team Communication Platform',
     year: '2026',
     description: 'A real-time workspace for team communication and collaboration, featuring channels, messaging, reactions, and invite-based team onboarding. Built with Next.js, TypeScript, Convex, and Jotai.',
