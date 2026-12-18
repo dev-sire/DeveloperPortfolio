@@ -1,4 +1,4 @@
-# DevSire — Developer Portfolio
+# Developer Portfolio (Aman Shahid)
 
 **[Live site → devsire.me](https://devsire.me)**
 
@@ -241,7 +241,7 @@ Cybersecurity Engineer · Full-Stack Developer · Karachi, Pakistan
 
 ## Contributing
 
-Issues and pull requests are welcome — especially around:
+Issues and pull requests are welcome, especially around:
 
 - Accessibility improvements
 - Performance / Lighthouse gains

@@ -10,6 +10,7 @@ import { EMAIL } from '@/lib/content'
 import { ORGANIZATION, awards, initiativeStats, initiatives, marqueeTopics, type Stat } from '@/lib/initiatives'
 import { useSmoothScroll } from '@/lib/use-smooth-scroll'
 import './initiatives.css'
+import Link from 'next/link'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -180,29 +181,29 @@ export function InitiativesPage() {
         <p className="section-index">Recognition / {awards.length} {awards.length === 1 ? 'award' : 'awards'}</p>
         <h2 id="recognition-title" className="display-3">Recognised by <span className="accent">Cisco.</span></h2>
         {awards.map((award) => (
-          <div className="award-stage" key={award.title}>
-            <span className="award-ghost" aria-hidden="true">1 YEAR</span>
-            <div className="award-seal" aria-hidden="true">
-              <svg className="seal-ring" viewBox="0 0 200 200">
-                <defs><path id="seal-path" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
-                <text><textPath href="#seal-path">Cisco Networking Academy • Instructor Award • </textPath></text>
-              </svg>
-              <span className="seal-core"><AwardIcon size={38} /></span>
+          <Link href={award.link} target="_blank" rel="noreferrer" className="award-stage-link" key={award.title}>
+            <div className="award-stage" key={award.title}>
+              <span className="award-ghost" aria-hidden="true">1 YEAR</span>
+              <div className="award-seal" aria-hidden="true">
+                <svg className="seal-ring" viewBox="0 0 200 200">
+                  <defs><path id="seal-path" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
+                  <text><textPath href="#seal-path">Cisco Networking Academy • Instructor Award • </textPath></text>
+                </svg>
+                <span className="seal-core"><AwardIcon size={38} /></span>
+              </div>
+              <div className="award-body">
+                <span className="award-issuer">
+                  <span className="logo-plate small"><img src="/initiatives/cisco.png" alt="" width={200} height={106} /></span>
+                  {award.issuer}
+                </span>
+                <h3>{award.title}</h3>
+                <p>{award.description}</p>
+                <ul className="award-tags" aria-label="Award details">
+                  {award.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+              </div>
             </div>
-            <div className="award-body">
-              <span className="award-issuer">
-                <span className="logo-plate small"><img src="/initiatives/cisco.png" alt="" width={200} height={106} /></span>
-                {award.issuer}
-              </span>
-              <h3>{award.title}</h3>
-              <p>{award.description}</p>
-              <ul className="award-tags" aria-label="Award details">
-                <li>Instructor</li>
-                <li>Cisco Netacad</li>
-                <li>Years of service</li>
-              </ul>
-            </div>
-          </div>
+          </Link>
         ))}
       </section>
 

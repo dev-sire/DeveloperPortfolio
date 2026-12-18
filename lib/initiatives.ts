@@ -24,6 +24,8 @@ export type Award = {
   title: string
   issuer: string
   description: string
+  tags: string[]
+  link: string
 }
 
 export const ORGANIZATION = 'NanoTechX'
@@ -89,6 +91,15 @@ export const awards: Award[] = [
     title: 'Instructor, 1 Year of Service',
     issuer: 'Cisco Networking Academy',
     description: 'Awarded by Cisco Netacad in recognition of a year of service as an instructor.',
+    tags: ['Instructor', 'Cisco Netacad', 'Years of service'],
+    link: 'https://www.credly.com/badges/f2db6a4d-35f3-4954-a8de-dd88a12e6a00/public_url',
+  },
+  {
+    title: 'Learn-a-thon 2026 Instructor Award',
+    issuer: 'Cisco Networking Academy',
+    description: 'Awarded by Cisco Netacad in recognition of outstanding performance during the 2026 Learn-a-thon.',
+    tags: ['Instructor', 'Cisco Netacad', 'Learn-a-thon 2026'],
+    link: 'https://www.credly.com/badges/52b58f8b-857b-4b0a-a36a-3dd7620d5726/public_url',
   },
 ]
 
