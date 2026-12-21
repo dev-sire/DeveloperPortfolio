@@ -42,4 +42,13 @@ export const projectVideos: ProjectVideo[] = [
     // poster: '/videos/commlink.jpg',
     duration: '0:42',
   },
+  {
+    slug: 'monovox',
+    title: 'MonoVox',
+    project: 'monovox',
+    description: 'A motion graphics walkthrough of the main highlights of MonoVox.',
+    src: '/videos/monovox.mp4',
+    // poster: '/videos/monovox.jpg',
+    duration: '0:40',
+  },
 ]
