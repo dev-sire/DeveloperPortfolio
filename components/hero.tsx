@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { MoveUpRight } from 'lucide-react'
+import { Snowfall } from './snowfall'
 import './hero.css'
 
 // Hero stats. The rank is a snapshot of the top-github-users list (followers, Pakistan); update it when it changes.
@@ -70,7 +71,7 @@ function Terminal({ animate }: { animate: boolean }) {
   }, [animate])
 
   return (
-    <div className="hero-term" aria-hidden="true">
+    <div className="hero-term" data-snow aria-hidden="true">
       <div className="term-bar"><i /><i /><i /><span>devsire@khi:~</span></div>
       <div className="term-body">
         {lines.map((line, i) => (
@@ -98,6 +99,7 @@ export function Hero({ motion }: { motion: boolean }) {
 
   return (
     <section className="hero" id="top">
+      <Snowfall enabled={motion} />
       <div className="hero-inner">
         <div className="hero-kicker">
           <span className="red-dot" /> Karachi, Pakistan <span className="slash">/</span> <Clock /> PKT <span className="slash">/</span> Open to collaborations
@@ -112,13 +114,13 @@ export function Hero({ motion }: { motion: boolean }) {
             </h1>
             <p className="hero-intro">I architect secure networks, automate digital forensics, and build high-performance web applications for a safer, more connected world.</p>
             <div className="hero-links">
-              <a className="button-primary" href="#work">View selected work <MoveUpRight size={16} /></a>
+              <a className="button-primary" href="#work" data-snow>View selected work <MoveUpRight size={16} /></a>
               <a className="text-link" href="#about">More about me <span>↘</span></a>
             </div>
           </div>
 
           <div className="hero-stage">
-            <div className="hero-art">
+            <div className="hero-art" data-snow>
               <div className="hero-shape shape-two" />
               <img className="hero-photo" src="/aman-2.png" alt="Aman Shahid, cybersecurity engineer and full-stack developer based in Karachi" width={720} height={744} fetchPriority="high" />
               <div className="hero-art-label">SECURITY<br />/ SYSTEMS<br />/ IMPACT</div>

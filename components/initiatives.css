@@ -69,23 +69,22 @@
 /* Recognition */
 .ini-awards{padding-top:clamp(70px,10vh,110px);padding-bottom:clamp(90px,13vh,140px)}
 .ini-awards h2{margin-top:26px}
-.award-stage{position:relative;display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center;margin-top:clamp(28px,5vh,48px);padding:clamp(32px,5vw,64px);overflow:hidden;border:1px solid var(--line);background:var(--panel)}
-.award-stage:before{content:'';position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;background:var(--red)}
-.award-ghost{position:absolute;right:-1vw;bottom:-4vw;font-family:var(--display);font-size:clamp(120px,22vw,320px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(242,239,235,.07);pointer-events:none;user-select:none}
-.award-seal{position:relative;display:grid;place-items:center;width:100%;max-width:240px;aspect-ratio:1}
-.seal-ring{position:absolute;inset:0;width:100%;height:100%}
-.seal-ring text{font-family:var(--body);font-size:12.5px;font-weight:600;letter-spacing:3.2px;text-transform:uppercase;fill:rgba(242,239,235,.7)}
-.motion-on .seal-ring{animation:sealSpin 30s linear infinite}
-@keyframes sealSpin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.motion-on .seal-ring{animation:none}}
-.seal-core{width:40%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;box-shadow:0 0 44px rgba(227,43,60,.35)}
-
-.award-body{position:relative}
+.award-grid{list-style:none;margin:clamp(28px,5vh,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+/* An odd last award fills the row instead of leaving a hole. */
+.award-item:last-child:nth-child(odd){grid-column:1/-1}
+.award-card{position:relative;display:flex;flex-direction:column;height:100%;padding:clamp(26px,3vw,40px);overflow:hidden;border:1px solid var(--line);background:var(--panel);isolation:isolate;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.award-card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red)}
+.award-card:hover,.award-card:focus-visible{transform:translateY(-6px);border-color:rgba(242,239,235,.4)}
+.award-ghost{position:absolute;z-index:-1;right:16px;top:12px;font-family:var(--display);font-size:clamp(64px,8vw,120px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(242,239,235,.11);pointer-events:none;user-select:none;transition:-webkit-text-stroke-color .4s}
+.award-card:hover .award-ghost{-webkit-text-stroke-color:rgba(227,43,60,.6)}
+.award-top{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.seal-core{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;box-shadow:0 0 36px rgba(227,43,60,.35)}
 .award-issuer{display:inline-flex;align-items:center;gap:12px;font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:var(--muted)}
-.award-body h3{margin:22px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(38px,4.6vw,68px);line-height:.98;letter-spacing:-.5px}
-.award-body p{max-width:520px;margin:20px 0 0;font-size:14px;line-height:1.75;color:#b7b2ad}
-.award-tags{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0}
+.award-card h3{margin:20px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(30px,3.1vw,46px);line-height:1.02;letter-spacing:-.5px}
+.award-card p{flex:1;max-width:520px;margin:18px 0 0;font-size:13px;line-height:1.75;color:#b7b2ad}
+.award-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0}
 .award-tags li{padding:7px 11px;border:1px solid var(--line);font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.award-verify{display:flex;align-items:center;gap:8px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:10px;letter-spacing:1.4px;text-transform:uppercase}
 
 @media (max-width:1000px){
   .ini-chapters{grid-template-columns:1fr;gap:36px}
@@ -105,6 +104,5 @@
   .ini-stats li:nth-child(odd){padding-left:0;border-left:0}
   .ini-stats li:nth-child(n+3){border-top:1px solid var(--line)}
   .ini-card{padding:26px 22px 28px}
-  .award-stage{grid-template-columns:1fr;padding:30px 22px}
-  .award-seal{max-width:200px}
+  .award-grid{grid-template-columns:1fr;gap:20px}
 }

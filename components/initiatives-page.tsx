@@ -10,7 +10,6 @@ import { EMAIL } from '@/lib/content'
 import { ORGANIZATION, awards, initiativeStats, initiatives, marqueeTopics, type Stat } from '@/lib/initiatives'
 import { useSmoothScroll } from '@/lib/use-smooth-scroll'
 import './initiatives.css'
-import Link from 'next/link'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -92,8 +91,7 @@ export function InitiativesPage() {
       })
 
       // Recognition, marquee, closing band.
-      gsap.from('.award-seal', { scale: 0.85, opacity: 0, rotate: -12, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.award-stage', start: 'top 80%', once: true } })
-      gsap.from('.award-body > *', { y: 24, opacity: 0, duration: 0.8, stagger: 0.09, ease: 'power3.out', scrollTrigger: { trigger: '.award-stage', start: 'top 78%', once: true } })
+      gsap.from('.award-item', { y: 40, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.award-grid', start: 'top 85%', once: true } })
       gsap.to('.marquee-track', { xPercent: -50, ease: 'none', duration: 32, repeat: -1 })
       gsap.from('.cta-band h2 .mask > span', { yPercent: 110, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: '.cta-band', start: 'top 85%' } })
     }, root)
@@ -180,31 +178,28 @@ export function InitiativesPage() {
       <section className="section-wrap ini-awards" aria-labelledby="recognition-title">
         <p className="section-index">Recognition / {awards.length} {awards.length === 1 ? 'award' : 'awards'}</p>
         <h2 id="recognition-title" className="display-3">Recognised by <span className="accent">Cisco.</span></h2>
-        {awards.map((award) => (
-          <Link href={award.link} target="_blank" rel="noreferrer" className="award-stage-link" key={award.title}>
-            <div className="award-stage" key={award.title}>
-              <span className="award-ghost" aria-hidden="true">1 YEAR</span>
-              <div className="award-seal" aria-hidden="true">
-                <svg className="seal-ring" viewBox="0 0 200 200">
-                  <defs><path id="seal-path" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
-                  <text><textPath href="#seal-path">Cisco Networking Academy • Instructor Award • </textPath></text>
-                </svg>
-                <span className="seal-core"><AwardIcon size={38} /></span>
-              </div>
-              <div className="award-body">
-                <span className="award-issuer">
-                  <span className="logo-plate small"><img src="/initiatives/cisco.png" alt="" width={200} height={106} /></span>
-                  {award.issuer}
+        <ul className="award-grid">
+          {awards.map((award) => (
+            <li className="award-item" key={award.title}>
+              <a href={award.link} target="_blank" rel="noreferrer" className="award-card">
+                <span className="award-ghost" aria-hidden="true">{award.mark}</span>
+                <span className="award-top">
+                  <span className="seal-core" aria-hidden="true"><AwardIcon size={24} /></span>
+                  <span className="award-issuer">
+                    <span className="logo-plate small"><img src="/initiatives/cisco.png" alt="" width={200} height={106} /></span>
+                    {award.issuer}
+                  </span>
                 </span>
                 <h3>{award.title}</h3>
                 <p>{award.description}</p>
                 <ul className="award-tags" aria-label="Award details">
                   {award.tags.map((tag) => <li key={tag}>{tag}</li>)}
                 </ul>
-              </div>
-            </div>
-          </Link>
-        ))}
+                <span className="award-verify">Verify on Credly <ArrowUpRight size={14} aria-hidden="true" /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="cta-band">
